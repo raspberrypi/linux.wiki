@@ -9,13 +9,30 @@ From 4.2 ARCH_BCM2835 should be functionally equivalent to ARCH_BCM2708.
 Another status page: http://elinux.org/RPi_Upstreaming
 
 ### VideoCore bootloader
-The boot loader can now boot ARCH_BCM2835 directly. The kernel has to be tagged with the [mkknlimg](https://github.com/raspberrypi/linux/blob/rpi-4.2.y/scripts/mkknlimg) utility.
+The boot loader can boot ARCH_BCM2835 directly. The kernel has to be tagged with the [mkknlimg](https://github.com/raspberrypi/linux/blob/rpi-4.2.y/scripts/mkknlimg) utility.
 
 
-### Default config
+### Default configs
 
-[bcm2835_defconfig](https://github.com/raspberrypi/linux/blob/rpi-4.2.y/arch/arm/configs/bcm2835_defconfig) has been changed to match the options in [bcmrpi_defconfig](https://github.com/raspberrypi/linux/blob/rpi-4.2.y/arch/arm/configs/bcmrpi_defconfig).
+For Raspberry Pi 1, use `bcm2835_defconfig`
 
+For Raspberry Pi 2, use `multi_v7_defconfig`
+
+For Raspberry Pi 3, use `defconfig` on arm64.  Note that as of 4.8-rc1, the defconfig has not been updated to include Raspberry Pi support, so you'll need to include:
+
+    CONFIG_ARCH_BCM2835
+    CONFIG_SERIAL_8250_BCM2835AUX
+    CONFIG_I2C_BCM2835
+    CONFIG_BCM2835_WDT
+    CONFIG_SPI_BCM2835
+    CONFIG_SPI_BCM2835AUX
+    CONFIG_DRM_VC4
+    CONFIG_SND_BCM2835_SOC_I2S
+    CONFIG_USB_DWC2_HOST
+    CONFIG_DMA_BCM2835
+    CONFIG_BCM2835_MBOX
+    CONFIG_RASPBERRYPI_POWER
+    CONFIG_RASPBERRYPI_FIRMWARE
 
 ### [DMA Engine](https://www.kernel.org/doc/Documentation/dmaengine.txt)
 Mainline: [bcm2835-dma](http://lxr.free-electrons.com/source/drivers/dma/bcm2835-dma.c)  
