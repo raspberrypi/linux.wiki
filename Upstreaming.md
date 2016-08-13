@@ -176,3 +176,6 @@ Mainline: [i2c-bcm2835](http://lxr.free-electrons.com/source/drivers/i2c/busses/
 Mainline: [bcm2835-i2s](http://lxr.free-electrons.com/source/sound/soc/bcm/bcm2835-i2s.c)
 
 Various downstream audio cards: https://github.com/raspberrypi/linux/tree/rpi-4.2.y/sound/soc/bcm
+
+### PWM
+Mainline: [pwm-bcm2835](http://lxr.free-electrons.com/source/drivers/pwm/pwm-bcm2835.c)
