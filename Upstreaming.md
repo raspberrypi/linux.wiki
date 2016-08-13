@@ -74,7 +74,7 @@ Depends on the firmware API.
 
 
 ### MMC
-Mainline: [sdhci-bcm2835](http://lxr.free-electrons.com/source/drivers/mmc/host/sdhci-bcm2835.c)  
+Mainline: [sdhci-iproc](http://lxr.free-electrons.com/source/drivers/mmc/host/sdhci-iproc.c)  
 Downstream: [bcm2835-mmc](https://github.com/raspberrypi/linux/blob/rpi-4.2.y/drivers/mmc/host/bcm2835-mmc.c)
 
 bcm2835-mmc has increased throughput.
