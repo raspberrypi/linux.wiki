@@ -160,7 +160,6 @@ Serial          : 000000004939788f
 Mainline: [pinctrl-bcm2835](http://lxr.free-electrons.com/source/drivers/pinctrl/pinctrl-bcm2835.c)
 
 Downstream patches:
-- [pinctrl-bcm2835: bcm2835_gpio_direction_output must set the value](https://github.com/raspberrypi/linux/commit/4ff8b4c54db8215c8daa7a1d70c623b642143f16)
 - [pinctrl-bcm2835: Fix interrupt handling for GPIOs 28-31 and 46-53 ](https://github.com/raspberrypi/linux/commit/92765161f74e60edf1eb2c752f2cd3ea9d531d14)
 - [pinctrl-bcm2835: Only request the interrupts listed in the DTB](https://github.com/raspberrypi/linux/commit/d1f5e57c873c1acf3be524693888af970a08f4fb)
 
