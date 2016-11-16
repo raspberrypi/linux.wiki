@@ -1,18 +1,9 @@
-Recently there has been a focused effort to lay the ground work for a future switch from ARCH_BCM2708 to ARCH_BCM2835.
-This document has been updated to reflect the current status of using ARCH_BCM2835 downstream.
-
-The official Raspberry Pi kernels support dual booting with Device Tree and with ATAGS. The bootloader inspects the kernel image for a trailing tag to determine if it should boot with Device Tree (mkknlimg). This can be overridden in [/boot/config.txt](https://www.raspberrypi.org/documentation/configuration/config-txt.md).  
-So a switch to ARCH_BCM2835 necessitates dropping ATAGS support (no roadmap is known).
-
-From 4.2 ARCH_BCM2835 should be functionally equivalent to ARCH_BCM2708.  
+This document tries to track the difference between downstream and mainline.
 
 Another status page: http://elinux.org/RPi_Upstreaming
 
-### VideoCore bootloader
-The boot loader can boot ARCH_BCM2835 directly. The kernel has to be tagged with the [mkknlimg](https://github.com/raspberrypi/linux/blob/rpi-4.2.y/scripts/mkknlimg) utility.
 
-
-### Default configs
+### Mainline default configs
 
 For Raspberry Pi 1, use `bcm2835_defconfig`
 
@@ -34,148 +25,269 @@ For Raspberry Pi 3, use `defconfig` on arm64.  Note that as of 4.8-rc1, the defc
     CONFIG_RASPBERRYPI_POWER
     CONFIG_RASPBERRYPI_FIRMWARE
 
-### [DMA Engine](https://www.kernel.org/doc/Documentation/dmaengine.txt)
-Mainline: [bcm2835-dma](http://lxr.free-electrons.com/source/drivers/dma/bcm2835-dma.c)  
-Downstream: [bcm2708_dma](https://github.com/raspberrypi/linux/blob/rpi-4.2.y/drivers/dma/bcm2708-dmaengine.c)
+### Downstream default configs
 
-bcm2708-dmaengine has to be used for 2 reasons:
-- bcm2708_fb needs the legacy DMA API for DMA memcpy.
-- bcm2835-dma is missing slave_sg support needed by the mmc driver: [[PATCH v2] dmaengine: bcm2835: Add slave dma support](http://lists.infradead.org/pipermail/linux-rpi-kernel/2015-April/001568.html)
+For Raspberry Pi 1, use bcmrpi_defconfig
+
+For Raspberry Pi 2 and Pi 3, use bcm2709_defconfig
 
 
-### [Mailbox](https://www.kernel.org/doc/Documentation/mailbox.txt)
-Mainline: [bcm2835-mailbox](https://github.com/torvalds/linux/blob/master/drivers/mailbox/bcm2835-mailbox.c)  
 
-### Firmware
-Acked patch: [dt/bindings: Add binding for the Raspberry Pi firmware driver](http://lists.infradead.org/pipermail/linux-rpi-kernel/2015-June/001855.html)  
-Downstream: [raspberrypi-firmware](https://github.com/raspberrypi/linux/blob/rpi-4.2.y/drivers/firmware/raspberrypi.c)
+### ARCH_BCM2835
 
-Provides an API to access the mailbox property channel.
-
-This driver has a downstream patch to turn on USB power.
+Downstream is now using ARCH_BCM2835 and has dropped ARCH_BCM2708 and ARCH_BCM2709.
 
 
-### Thermal
-Downstream: [bcm2835_thermal](https://github.com/raspberrypi/linux/blob/rpi-4.2.y/drivers/thermal/bcm2835-thermal.c)
+### Device Trees
 
-Depends on the firmware API.
-
-
-### CPU Frequency
-Downstream: [bcm2835-cpufreq](https://github.com/raspberrypi/linux/blob/rpi-4.2.y/drivers/cpufreq/bcm2835-cpufreq.c)
-
-Depends on the firmware API.
-
-
-### Touchscreen driver for pi LCD display
-Downstream: [rpi-ft5406](https://github.com/raspberrypi/linux/blob/rpi-4.2.y/drivers/input/touchscreen/rpi-ft5406.c)
-
-Depends on the firmware API.
-
-
-### MMC
-Mainline: [sdhci-iproc](http://lxr.free-electrons.com/source/drivers/mmc/host/sdhci-iproc.c)  
-Downstream: [bcm2835-mmc](https://github.com/raspberrypi/linux/blob/rpi-4.2.y/drivers/mmc/host/bcm2835-mmc.c)
-
-bcm2835-mmc has increased throughput.
-
-
-### Framebuffer
-Mainline: [simplefb](http://lxr.free-electrons.com/source/drivers/video/fbdev/simplefb.c)  
-Downstream: [bcm2708_fb](https://github.com/raspberrypi/linux/blob/rpi-4.2.y/drivers/video/fbdev/bcm2708_fb.c)
-
-Depends on the firmware API.
-
-
-### VCHIQ
-Downstream: [vchiq](https://github.com/raspberrypi/linux/tree/rpi-4.2.y/drivers/misc/vc04_services)
-
-Kernel to VideoCore communication interface.  
-Depends on the firmware API.
-
-
-### Onboard audio
-Downstream: [sound/arm/bcm2835.c](https://github.com/raspberrypi/linux/blob/rpi-4.2.y/sound/arm/bcm2835.c)
-
-Depends on vchiq.
-
-
-### USB controller
-Mainline: [dwc2](http://lxr.free-electrons.com/source/drivers/usb/dwc2/)  
-Downstream: [dwc_otg](https://github.com/raspberrypi/linux/tree/rpi-4.2.y/drivers/usb/host/dwc_otg)
-
-The downstream driver uses FIQ resulting in increased performance.  
-
-
-### GPIO LIRC
-Downstream: [lirc_rpi](https://github.com/raspberrypi/linux/blob/rpi-4.2.y/drivers/staging/media/lirc/lirc_rpi.c)
-
-Homebrew GPIO Port Receiver/Transmitter for the RaspberryPi
-
-
-### Videocore Memory
-Downstream: [vc-mem](https://github.com/raspberrypi/linux/blob/rpi-4.2.y/drivers/char/broadcom/vc_mem.c)
-
-Helper for videocore memory access and total size allocation.
-
-Example:
+Mainline hierarchy (arm64?):
 ```
-$ sudo vcdbg log msg 2>&1 | grep Loading
-000913.584: Loading 'kernel.img' from SD card
+  bcm2835-rpi-*.dts     bcm2836-rpi-2-b.dts
+             bcm2835-rpi.dtsi
+    bcm2835.dtsi          bcm2836.dtsi
+               bcm283x.dtsi
 ```
 
-
-### Videocore CMA
-Downstream: [vc_cma](https://github.com/raspberrypi/linux/blob/rpi-4.2.y/drivers/char/broadcom/vc_cma/vc_cma.c)
-
-Helper for videocore CMA access.
-
-
-### VMCS Shared Memory
-Downstream: [vc-sm](https://github.com/raspberrypi/linux/tree/rpi-4.2.y/drivers/char/broadcom/vc_sm)
-
-Support for the VC shared memory on the Broadcom reference design. Uses the VCHIQ stack.
-
-
-## Poweroff
-Currently poweroff/halt leads to reboot.
-
-The restart/poweroff code is being moved to the watchdog driver (linux-next): [ARM: bcm2835: Move the restart/power_off handling to the WDT driver](https://git.kernel.org/cgit/linux/kernel/git/next/linux-next.git/commit/drivers/watchdog/bcm2835_wdt.c?id=33a9f5bc1547b563b072b8ac1c453d861aeef0b8)
-
-This acked patch fixes the poweroff problem: [[PATCH v3] watchdog: bcm2835: Fix poweroff behaviour](http://lists.infradead.org/pipermail/linux-rpi-kernel/2015-June/001925.html)
-
-
-### Revision & Serial numbers
-Downstream commit: [ARM: bcm2835: Set Serial number and Revision](https://github.com/raspberrypi/linux/commit/493b7b5c56b4afd21bd980e38deb0f9d7d06061c)
-
-Several Pi specific applications depend on the Revision and Serial numbers in /proc/cpuinfo:
+Downstream hierarchy:
 ```
-$ cat /proc/cpuinfo
-Revision        : 000e
-Serial          : 000000004939788f
+  bcm2708-rpi*.dts    bcm2709-rpi*.dts    bcm2710-rpi*.dts
+    bcm2708.dtsi        bcm2709.dtsi        bcm2710.dtsi
+  bcm2708-rpi.dtsi    bcm2708-rpi.dtsi    bcm2708-rpi.dtsi
+    bcm270x.dtsi        bcm270x.dtsi        bcm270x.dtsi
+    bcm2835.dtsi        bcm2836.dtsi        bcm283x.dtsi
+    bcm283x.dtsi        bcm283x.dtsi
 ```
 
-
-### GPIO
-Mainline: [pinctrl-bcm2835](http://lxr.free-electrons.com/source/drivers/pinctrl/pinctrl-bcm2835.c)
-
-Downstream patches:
-- [pinctrl-bcm2835: Fix interrupt handling for GPIOs 28-31 and 46-53 ](https://github.com/raspberrypi/linux/commit/92765161f74e60edf1eb2c752f2cd3ea9d531d14)
-- [pinctrl-bcm2835: Only request the interrupts listed in the DTB](https://github.com/raspberrypi/linux/commit/d1f5e57c873c1acf3be524693888af970a08f4fb)
+The bootloader will choose 2835 dtb's if the kernel image is tagged in such a way using scripts/mkknlimg.
 
 
-### SPI
-Mainline: [spi-bcm2835](http://lxr.free-electrons.com/source/drivers/spi/spi-bcm2835.c)
+### Downstream drivers
+
+List of downstream drivers:
+
+- drivers/usb/host/dwc_otg  
+  First commit: [Add dwc_otg driver](https://github.com/raspberrypi/linux/commit/c2eaacd30565604bbf776ca6e83c9889ea87ea74) (3.1 - 17 Jan 2012)  
+  Has support for fast interrupts (FIQ). FIQ support requires some changes to the irq drivers.  
+  Mainline driver (used for OTG on Pi Zero): drivers/usb/dwc2
+
+- drivers/video/fbdev/bcm2708_fb.c  
+  First commit: [bcm2708 framebuffer driver](https://github.com/raspberrypi/linux/commit/4593b68d5da44244266737c3c18da81666fa6d15) (3.1 - 17 Jan 2012)  
+  Mainline counterpart (not production ready): drivers/gpu/drm/vc4/  
+  Possible stopgap solution: drivers/gpu/drm/vc4/vc4_firmware_kms.c
+
+- drivers/char/broadcom/vcio.c  
+  First commit: [Main bcm2708 linux port](https://github.com/raspberrypi/linux/commit/d5ef856b4628a4531c1627dec100eeff15e8b31e) (3.1 - 17 Jan 2012)  
+  Previously in arch/arm/mach-bcm2708/
+
+- drivers/char/broadcom/vc_mem.c  
+  First commit: [Main bcm2708 linux port](https://github.com/raspberrypi/linux/commit/d5ef856b4628a4531c1627dec100eeff15e8b31e) (3.1 - 17 Jan 2012)  
+  Previously in arch/arm/mach-bcm2708/  
+  Helper for videocore memory access and total size allocation. Used by vcdbg.
+
+- sound/arm/bcm2835.c  
+  First commit: [First pass at alsa sound driver. Some functionality, but also some underruns](https://github.com/raspberrypi/linux/commit/6b9b2f8199f98268df15e0f8acd0d6051894ed7d) (3.1 - 26 Mar 2012)
+
+- drivers/thermal/bcm2835-thermal.c  
+  First commit: [Added hwmon/thermal driver for reporting core temperature.](https://github.com/raspberrypi/linux/commit/e33263e7eab2d05349b438f6a4a8d1924686a824) (3.2 - 13 Sep 2012)  
+  Upstreaming effort: [[PATCH V8 0/6] thermal: bcm2835: add thermal driver](http://lists.infradead.org/pipermail/linux-rpi-kernel/2016-November/004697.html)
+
+- drivers/cpufreq/bcm2835-cpufreq.c  
+  First commit: [Add cpufreq driver](https://github.com/raspberrypi/linux/commit/adae199d13754b7c0e61c14eac2a92a3a3f6afc1) (3.2 - 10 Sep 2012)  
+  Upstreaming effort: [[PATCH] cpufreq: Add Broadcom BCM2835 CPU frequency control driver](http://lists.infradead.org/pipermail/linux-rpi-kernel/2015-October/002402.html)
+
+- drivers/staging/media/lirc/lirc_rpi.c  
+  First commit: [lirc: added support for RaspberryPi GPIO](https://github.com/raspberrypi/linux/commit/91abd8700cc73dff72332135c4bdf4cdf7afe2b1) (3.2 - 16 Jun 2012)
+
+- drivers/char/broadcom/vc_cma  
+  First commit: [Add missing CMA files](https://github.com/raspberrypi/linux/commit/3bc2651e30d39a37432cf932f29834b307c466c2) (3.6 - 23 Oct 2012)
+
+- drivers/media/platform/bcm2835/bcm2835-camera.c  
+  First commit: [bcm2835: add v4l2 camera device](https://github.com/raspberrypi/linux/commit/3e25927abcfdcf88b445d277eb835f0ede4fed19) (3.10 - 30 Jan 2013)
+
+- drivers/char/broadcom/vc_sm  
+  First commit: [vcsm: VideoCore shared memory service for BCM2835](https://github.com/raspberrypi/linux/commit/dbed3e8b0ebd87f903a9b568c02d2f0b7f321ee1) (3.16 - 22 Jul 2014)  
+  Support for the VC shared memory on the Broadcom reference design. Uses the VCHIQ stack.
+
+- drivers/mmc/host/bcm2835-mmc.c  
+  First commit: [MMC: added alternative MMC driver](https://github.com/raspberrypi/linux/commit/26bc0bb311a773153dbc2f15e05e06cf24b656a9) (3.16 - 15 Aug 2014)
+
+- drivers/mmc/host/bcm2835-sdhost.c  
+  First commit: [Adding bcm2835-sdhost driver, and an overlay to enable it](https://github.com/raspberrypi/linux/commit/5d91ec1e99d85912223463894b4b2a8279f2b2c5) (3.18 - 25 Mar 2015)  
+  Upstreaming effort: [[PATCH 0/5] mmc: bcm2835-sdhost: Add new driver for the internal SD controller.](http://lists.infradead.org/pipermail/linux-rpi-kernel/2016-June/004099.html)
+
+- drivers/input/joystick/rpisense-js.c  
+  First commit: [Add Raspberry Pi Sense HAT support](https://github.com/raspberrypi/linux/commit/4b868fc40ef88ccfc62cb1402dbbb19b42ac1367) (4.0 - 2 Jul 2015)
+
+- drivers/input/touchscreen/rpi-ft5406.c  
+  First commit: [rpi-ft5406: Add touchscreen driver for pi LCD display](https://github.com/raspberrypi/linux/commit/94bbfc4066df94c006edec5a48fe4df6547a1b01) (4.0 - 12 May 2015)
+
+- drivers/video/backlight/rpi_backlight.c  
+  First commit: [rpi_display: add backlight driver and overlay](https://github.com/raspberrypi/linux/commit/9e6e03855c46e0873929149bbb5342db8abf1748) (4.1 - 21 Oct 2015)
+
+- drivers/misc/bcm2835_smi.c  
+  First commit: [Add SMI driver](https://github.com/raspberrypi/linux/commit/e19c303e7d54d986e0bd3e47107a83e30329c1d0) (4.1 - 5 Sep 2015)
+
+- drivers/char/broadcom/bcm2835_smi_dev.c  
+  First commit: [Add SMI driver](https://github.com/raspberrypi/linux/commit/e19c303e7d54d986e0bd3e47107a83e30329c1d0) (4.1 - 5 Sep 2015)
+
+- drivers/mtd/nand/bcm2835_smi_nand.c  
+  First commit: [Add SMI NAND driver](https://github.com/raspberrypi/linux/commit/e18dbc06778ba1cf38a88d71bd84283d217bbac9) (4.1 - 5 Sep 2015)
+
+- drivers/char/broadcom/bcm2835-gpiomem.c  
+  First commit: [Add /dev/gpiomem device for rootless user GPIO access](https://github.com/raspberrypi/linux/commit/1ee3b49a62efe1416a6b40fb5c6032288f3d2b08) (4.1 - 22 Aug 2015)
+
+- drivers/gpio/gpio-bcm-virt.c  
+  First commit: [bcm2835-virtgpio: Virtual GPIO driver](https://github.com/raspberrypi/linux/commit/e1024a4269e314d45522f24b0ac86c77675e7909) (4.1 - 23 Feb 2016)
+
+- drivers/gpu/drm/vc4/vc4_firmware_kms.c  
+  First commit: [drm/vc4: Add a mode for using the closed firmware for display.](https://github.com/raspberrypi/linux/commit/598f79fb5a7ea1a6fbd37b9849e097dd0bea70fc) (4.4 - 14 Sep 2016)
+
+- sound/soc/bcm  
+  Several Raspberry Pi I2S sound card drivers
+
+- drivers/i2c/busses/i2c-bcm2708.c  
+  Will serve as a regression testing fallback for i2c-bcm2835 during 4.9 (next LTS).
+
+Downstream Pi1 optimization: [Improve __copy_to_user and __copy_from_user performance](https://github.com/raspberrypi/linux/commit/5fb515e14129b40fa8f3d8bf797d0a80b82fe512)
 
 
-### I2C
-Mainline: [i2c-bcm2835](http://lxr.free-electrons.com/source/drivers/i2c/busses/i2c-bcm2835.c)
+### History
+
+This is an attempt to list **M**ainline efforts (new drivers) to support Raspberry Pi combined with **D**ownstream efforts to close in on mainline. **S**table downstream versions are also listed.
+
+**2016**
+
+- D: [Drop ARCH_BCM2708 and ARCH_BCM2709](https://github.com/raspberrypi/linux/pull/1717)
+
+- D: [Use i2c-bcm2835 as default](https://github.com/raspberrypi/linux/pull/1716)
+
+- D: [bcm270x: Convert to ARCH_MULTIPLATFORM](https://github.com/raspberrypi/linux/pull/1699)
+
+- D: [[RFC] watchdog: bcm2835: Support setting reboot partition](https://github.com/raspberrypi/linux/pull/1668)
+
+- D: [BCM270X_DT: Use bcm283x.dtsi, bcm2835.dtsi and bcm2836.dtsi](https://github.com/raspberrypi/linux/pull/1664)
+
+- M: [staging: add bcm2708 vchiq driver](https://github.com/torvalds/linux/commit/71bad7f086419dc674244b91ca35a12bfa4cb597) (4.9)
+
+- D: [rpi-4.7.y enable clock manager and modify all subsystems to use it](https://github.com/raspberrypi/linux/pull/1629)
+
+- S: [Linux 4.4](https://github.com/raspberrypi/firmware/commit/e484afecfa0ae694965ba33ed40bb864cd8f3aa6) ([forum post](https://www.raspberrypi.org/forums/viewtopic.php?f=29&t=144087))  
+     ATAGS booting is not supported anymore, Device Tree is mandatory.
+
+- M: [serial: bcm2835: add driver for bcm2835-aux-uart](https://github.com/torvalds/linux/commit/bdc5f300958062a766518b81d5378f837149d5c1) (4.6)
 
 
-### I2S
-Mainline: [bcm2835-i2s](http://lxr.free-electrons.com/source/sound/soc/bcm/bcm2835-i2s.c)
+**2015**
 
-Various downstream audio cards: https://github.com/raspberrypi/linux/tree/rpi-4.2.y/sound/soc/bcm
+- D: [ARCH_BCM270X: Drop ATAGS support](https://github.com/raspberrypi/linux/pull/1178)
 
-### PWM
-Mainline: [pwm-bcm2835](http://lxr.free-electrons.com/source/drivers/pwm/pwm-bcm2835.c)
+- D: [I2S: switch to bcm2835](https://github.com/raspberrypi/linux/pull/1163)
+
+- D: [Use bcm2835-dma](https://github.com/raspberrypi/linux/pull/1153)
+
+- D: [Enable ARCH_BCM2835 for downstream use](https://github.com/raspberrypi/linux/pull/1099)
+
+- D: [BCM2708: Use brcm,bcm2835-system-timer](https://github.com/raspberrypi/linux/pull/1098)
+
+- S: [Linux 4.1](https://github.com/raspberrypi/firmware/commit/b3da68379785b0e10b09fdaa8db1b6f18732be8e) ([forum post](https://www.raspberrypi.org/forums/viewtopic.php?t=117547&p=799214))
+
+- D: [dwc_otg: Add ARCH_BCM2835 support](https://github.com/raspberrypi/linux/pull/1086)
+
+- D: [rpi-ft5406: Use firmware API](https://github.com/raspberrypi/linux/pull/1084)
+
+- D: [vchiq, fbdev, thermal, cpufreq: Use the new firmware API](https://github.com/raspberrypi/linux/pull/1081)
+
+- S: [Linux 4.0](https://github.com/raspberrypi/firmware/commit/a42dd75a162471d1f78e8e8b213a974de327f07e) ([forum post](https://www.raspberrypi.org/forums/viewtopic.php?t=113753&p=778141))
+
+- D: [Add firmware driver](https://github.com/raspberrypi/linux/pull/1037)
+
+- D: [ARCH_BCM2835 closing in on ARCH_BCM270X](https://github.com/raspberrypi/linux/pull/1001)
+
+- D: [Add thermal sensor support to ARCH_BCM2835](https://github.com/raspberrypi/linux/pull/995)
+
+- D: [BCM270x: Add USB controller to Device Tree](https://github.com/raspberrypi/linux/pull/993)
+
+- D: [BCM270x: Move vc_mem](https://github.com/raspberrypi/linux/pull/989)
+
+- D: [device-tree: spi: make spi-bcm2835 the default spi driver and prepare for dma](https://github.com/raspberrypi/linux/pull/987)
+
+- D: [BCM270x: Move power module](https://github.com/raspberrypi/linux/pull/980)
+
+- D: [Add onboard sound device to Device Tree](https://github.com/raspberrypi/linux/pull/977)
+
+- D: [Enable vchiq on ARCH_BCM2835](https://github.com/raspberrypi/linux/pull/973)
+
+- D: [bcm2708_fb: Add ARCH_BCM2835 support](https://github.com/raspberrypi/linux/pull/970)
+
+- D: [Make vcio (mailbox) driver available on ARCH_BCM2835](https://github.com/raspberrypi/linux/pull/949)
+
+- D: [Use bcm2835-mmc driver on ARCH_BCM2835](https://github.com/raspberrypi/linux/pull/947)
+
+- D: [Make legacy DMA API available on ARCH_BCM2835](https://github.com/raspberrypi/linux/pull/945)
+
+- D: [Use Device Tree to add the bcm2835-mmc device](https://github.com/raspberrypi/linux/pull/909)
+
+- D: [BCM2708: use pinctrl-bcm2835](https://github.com/raspberrypi/linux/pull/748)
+
+- S: [Linux 3.18](https://github.com/raspberrypi/firmware/commit/9b068fe44503f564579a25fd849df4ec784f9d4d) ([forum post](https://www.raspberrypi.org/forums/viewtopic.php?f=29&t=97216))  
+  **Device Tree** enabled kernel, ATAGS booting is also supported.
+
+- M: [ARM: bcm2835: add rpi power domain driver](https://github.com/torvalds/linux/commit/a09cd356586d33f64cbe64ee4f5c1a7c4a6abee5) (4.5)
+
+- M: [clk: bcm2835: Add a driver for the auxiliary peripheral clock gates](https://github.com/torvalds/linux/commit/5e63dcc74b3066659ea53aeefbee1fc1d79f4b6f) (4.5)
+
+- M: [drm/vc4: Add KMS support for Raspberry Pi](https://github.com/torvalds/linux/commit/c8b75bca92cbf064b9fa125fc74a85994452e935) (4.4)
+
+- M: [ARM: bcm2835: Add the Raspberry Pi firmware driver](https://github.com/torvalds/linux/commit/4e3d60656a7235b6b6e86d7ef48b0394276c35b5) (4.4)
+
+- M: [irqchip: Add bcm2836 interrupt controller for Raspberry Pi 2](https://github.com/torvalds/linux/commit/1a15aaa998dc3b51f7f8b9a820bc7a192a0c2f76) (4.3)
+
+- M: [mailbox: Enable BCM2835 mailbox support](https://github.com/torvalds/linux/commit/0bae6af6d704f026d4938739786e0a69d50177ca) (4.2)
+
+
+**2014**
+
+- D: [BCM2708: Add core Device Tree support](https://github.com/raspberrypi/linux/pull/634)
+
+- D: [Migrate to the Common Clock Framework](https://github.com/raspberrypi/linux/pull/630)
+
+- S: [Linux 3.12](https://github.com/raspberrypi/firmware/commit/81e54c47b1cb26dd3990cbc970f4ddd3614196e8)
+
+- M: [pwm: Add BCM2835 PWM driver](https://github.com/torvalds/linux/commit/e5a06dc5ac1f686d11b11488a88a63ab12e079cb) (3.19)
+
+- M: [ASoC: Add support for BCM2835](https://github.com/torvalds/linux/commit/c6aeb7de226dd08ad9b343fc6cbaf2ff36f69c84) (3.14)
+
+- M: [dmaengine: Add support for BCM2835](https://github.com/torvalds/linux/commit/96286b57669073e81870e33a3e5ce476433d115f) (3.14)
+
+
+**2013**
+
+- S: [Linux 3.10](https://github.com/raspberrypi/firmware/commit/5343d029a5f2f09bd9801914eac0d4bf95cadc1f)
+
+- M: [watchdog: Add Broadcom BCM2835 watchdog timer driver](https://github.com/torvalds/linux/commit/938d0a840d0f97b627111fd038a735f3924fd987) (3.11)
+
+- M: [spi: add driver for BCM2835](https://github.com/torvalds/linux/commit/f8043872e79614ae9c5aaf7804e0b0ccb1932ed0) (3.10)
+
+- M: [i2c: add bcm2835 driver](https://github.com/torvalds/linux/commit/f3b54b9a066edeac5c06e1cdcd82e1cb1224aaef) (3.9)
+
+
+**2012**
+
+- S: [Linux 3.6](https://github.com/raspberrypi/firmware/commit/d3ada6f943818eecda9a81c1091631d3971798b2)
+
+- M: [pinctrl: add bcm2835 driver](https://github.com/torvalds/linux/commit/e1b2dc70cd5b00e17c703163a463d82354b1cc76) (3.7)
+
+- M: [ARM: bcm2835: add interrupt controller driver](https://github.com/torvalds/linux/commit/89214f009c1d38568456dcf997d93977928fe2c3) (3.7)
+
+- M: [ARM: bcm2835: add stub clock driver](https://github.com/torvalds/linux/commit/75fabc3f64489aa2c52eec54cd433ea269a25e05) (3.7)
+
+- M: [ARM: bcm2835: add system timer](https://github.com/torvalds/linux/commit/ee4af5696720bb5b9de2e3b18be42089bed1e638) (3.7)
+
+- M: [ARM: add infra-structure for BCM2835 and Raspberry Pi](https://github.com/torvalds/linux/commit/ec9653b8476bf526dde7bdefbc2be6b7aaa34db7) (3.7)
+
+- S: [Linux 3.2](https://github.com/raspberrypi/firmware/commit/d6b950eff09093b704148a35cb0d9e1c279cf984)
+
+- S: Linux 3.1.9. First kernel released on https://github.com/raspberrypi/firmware
+
+- D: First downstream commit on 17 Jan 2012 in the [rpi-patches](https://github.com/raspberrypi/linux/commits/rpi-patches) branch (3.1.9)
+
