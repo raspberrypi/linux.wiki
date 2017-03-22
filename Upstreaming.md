@@ -161,6 +161,11 @@ This is an attempt to list **M**ainline efforts (new drivers) to support Raspber
 
 - S: [Linux 4.9](https://github.com/raspberrypi/firmware/commit/4e156d57556e1c7b0fff37e088d9de1f362da6df) ([forum post](https://www.raspberrypi.org/forums/viewtopic.php?p=1117268#p1117268))
 
+- M: [staging: bcm2835-audio: initial staging submission](https://github.com/torvalds/linux/commit/23b028c871e1131c96aa8c2bd8cc7e0d15f5efcd) (4.11)
+
+- M: [staging: Import the BCM2835 MMAL-based V4L2 camera driver.](https://github.com/torvalds/linux/commit/7b3ad5abf027b7643b38c4006d7f4ce47a86dd3a) (4.11)
+
+
 **2016**
 
 - D: [Drop ARCH_BCM2708 and ARCH_BCM2709](https://github.com/raspberrypi/linux/pull/1717)
