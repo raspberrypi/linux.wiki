@@ -155,6 +155,12 @@ Downstream Pi1 optimization: [Improve __copy_to_user and __copy_from_user perfor
 
 This is an attempt to list **M**ainline efforts (new drivers) to support Raspberry Pi combined with **D**ownstream efforts to close in on mainline. **S**table downstream versions are also listed.
 
+**2017**
+
+- M: mmc: bcm2835: Add new driver for the sdhost controller. (4.12)
+
+- S: [Linux 4.9](https://github.com/raspberrypi/firmware/commit/4e156d57556e1c7b0fff37e088d9de1f362da6df) ([forum post](https://www.raspberrypi.org/forums/viewtopic.php?p=1117268#p1117268))
+
 **2016**
 
 - D: [Drop ARCH_BCM2708 and ARCH_BCM2709](https://github.com/raspberrypi/linux/pull/1717)
