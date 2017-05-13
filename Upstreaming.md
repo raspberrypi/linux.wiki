@@ -87,10 +87,6 @@ List of downstream drivers:
 - sound/arm/bcm2835.c  
   First commit: [First pass at alsa sound driver. Some functionality, but also some underruns](https://github.com/raspberrypi/linux/commit/6b9b2f8199f98268df15e0f8acd0d6051894ed7d) (3.1 - 26 Mar 2012)
 
-- drivers/thermal/bcm2835-thermal.c  
-  First commit: [Added hwmon/thermal driver for reporting core temperature.](https://github.com/raspberrypi/linux/commit/e33263e7eab2d05349b438f6a4a8d1924686a824) (3.2 - 13 Sep 2012)  
-  Upstreaming effort: [[PATCH V8 0/6] thermal: bcm2835: add thermal driver](http://lists.infradead.org/pipermail/linux-rpi-kernel/2016-November/004697.html)
-
 - drivers/cpufreq/bcm2835-cpufreq.c  
   First commit: [Add cpufreq driver](https://github.com/raspberrypi/linux/commit/adae199d13754b7c0e61c14eac2a92a3a3f6afc1) (3.2 - 10 Sep 2012)  
   Upstreaming effort: [[PATCH] cpufreq: Add Broadcom BCM2835 CPU frequency control driver](http://lists.infradead.org/pipermail/linux-rpi-kernel/2015-October/002402.html)
@@ -110,10 +106,6 @@ List of downstream drivers:
 
 - drivers/mmc/host/bcm2835-mmc.c  
   First commit: [MMC: added alternative MMC driver](https://github.com/raspberrypi/linux/commit/26bc0bb311a773153dbc2f15e05e06cf24b656a9) (3.16 - 15 Aug 2014)
-
-- drivers/mmc/host/bcm2835-sdhost.c  
-  First commit: [Adding bcm2835-sdhost driver, and an overlay to enable it](https://github.com/raspberrypi/linux/commit/5d91ec1e99d85912223463894b4b2a8279f2b2c5) (3.18 - 25 Mar 2015)  
-  Upstreaming effort: [[PATCH 0/5] mmc: bcm2835-sdhost: Add new driver for the internal SD controller.](http://lists.infradead.org/pipermail/linux-rpi-kernel/2016-June/004099.html)
 
 - drivers/input/joystick/rpisense-js.c  
   First commit: [Add Raspberry Pi Sense HAT support](https://github.com/raspberrypi/linux/commit/4b868fc40ef88ccfc62cb1402dbbb19b42ac1367) (4.0 - 2 Jul 2015)
@@ -157,7 +149,9 @@ This is an attempt to list **M**ainline efforts (new drivers) to support Raspber
 
 **2017**
 
-- M: mmc: bcm2835: Add new driver for the sdhost controller. (4.12)
+- M: [thermal: bcm2835: add thermal driver for bcm2835 SoC](https://github.com/torvalds/linux/blob/master/drivers/thermal/broadcom/bcm2835_thermal.c) (4.12)
+
+- M: [mmc: bcm2835: Add new driver for the sdhost controller](https://github.com/torvalds/linux/blob/master/drivers/mmc/host/bcm2835.c) (4.12)
 
 - S: [Linux 4.9](https://github.com/raspberrypi/firmware/commit/4e156d57556e1c7b0fff37e088d9de1f362da6df) ([forum post](https://www.raspberrypi.org/forums/viewtopic.php?p=1117268#p1117268))
 
