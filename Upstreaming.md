@@ -72,8 +72,8 @@ List of downstream drivers:
 
 - drivers/video/fbdev/bcm2708_fb.c  
   First commit: [bcm2708 framebuffer driver](https://github.com/raspberrypi/linux/commit/4593b68d5da44244266737c3c18da81666fa6d15) (3.1 - 17 Jan 2012)  
-  Mainline counterpart (not production ready): drivers/gpu/drm/vc4/  
-  Possible stopgap solution: drivers/gpu/drm/vc4/vc4_firmware_kms.c
+  Mainline counterpart: drivers/gpu/drm/vc4/  
+  Downstream alternative: drivers/gpu/drm/vc4/vc4_firmware_kms.c
 
 - drivers/char/broadcom/vcio.c  
   First commit: [Main bcm2708 linux port](https://github.com/raspberrypi/linux/commit/d5ef856b4628a4531c1627dec100eeff15e8b31e) (3.1 - 17 Jan 2012)  
