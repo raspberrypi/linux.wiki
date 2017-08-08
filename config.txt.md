@@ -17,8 +17,8 @@ But procedure is different If you want to boot up kernel-4.12.3 64bit ARMv8 on p
     Step3: Copy modules into sdcard root dir.
            # make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu-  INSTALL_MOD_PATH=/(path to sdcard)/root/ modules_install
 
-    Step4: Mention these two line into **config.txt** because other than **bcm2708-rpi-3-b.dtb**, we must have to    
+    Step4: Mention these two line into config.txt because other than bcm2708-rpi-3-b.dtb, we must have to    
            mention it. without it won't boot up
 
-           **device_tree=bcm2837-rpi-3-b.dtb**
-            **kernel=kernel8.img**
+           device_tree=bcm2837-rpi-3-b.dtb
+           kernel=kernel8.img
