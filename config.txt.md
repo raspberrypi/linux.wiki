@@ -6,7 +6,7 @@ But procedure is different If you want to boot up kernel-4.12.3 64bit ARMv8 on p
   Note : Keep remain sdcard with noobs installed and just replace below files only.
   Now follow below steps.
 
-    Step1: Cross compile your kernel with 64bit
+    Step1: Cross compile your kernel with 64bit.
            # make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- bcmrpi3_defconfig
            # make -j 12 ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu-
 
@@ -19,7 +19,7 @@ But procedure is different If you want to boot up kernel-4.12.3 64bit ARMv8 on p
            # make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu-  INSTALL_MOD_PATH=/(path to sdcard)/root/ modules_install
 
     Step4: Mention these two line into "config.txt" because other than "bcm2708-rpi-3-b.dtb", we must have to    
-           mention it. without it won't boot up
+           mention it. without it won't boot up.
 
            device_tree=bcm2837-rpi-3-b.dtb
            kernel=kernel8.img
