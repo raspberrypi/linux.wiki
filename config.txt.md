@@ -1,9 +1,10 @@
 # Boot up steps for Raspberry pi 3 Kernel-4.12.3 64bit ARMv8 using bcm2837 dts.
 
-whenever NOOBs installed onto sdcard and putting into pi-3 board by-default pi-3 board booting up with bcm2708-rpi-3-b.dtb kernel-4.4.38 32bit ARMv7.
+Whenever NOOBs installed into sdcard and inserting into pi-3 board, by-default pi-3 board booting up with bcm2708-rpi-3-b.dtb kernel-4.4.38 32bit ARMv7.
 
 But procedure is different If you want to boot up kernel-4.12.3 64bit ARMv8 on pi-3. 
-  follow below steps.
+  Note : Keep remain sdcard with noobs installed and just replace below files only.
+  Now follow below steps.
 
     Step1: Cross compile your kernel with 64bit
            # make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- bcmrpi3_defconfig
