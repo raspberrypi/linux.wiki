@@ -150,6 +150,7 @@ This is an attempt to list **M**ainline efforts (new drivers) to support Raspber
 **2018**
 
 - S: [Linux 4.14](https://github.com/raspberrypi/firmware/commit/445b6a86faec72eaddb8c4386b87e385e1c338ac) ([forum post](https://www.raspberrypi.org/forums/viewtopic.php?f=29&t=197689))
+- M: [drm/panel: Add support for the Raspberry Pi 7" Touchscreen](https://github.com/torvalds/linux/blob/master/drivers/gpu/drm/panel/panel-raspberrypi-touchscreen.c) (4.15)
 
 **2017**
 
