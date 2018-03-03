@@ -147,6 +147,10 @@ Downstream Pi1 optimization: [Improve __copy_to_user and __copy_from_user perfor
 
 This is an attempt to list **M**ainline efforts (new drivers) to support Raspberry Pi combined with **D**ownstream efforts to close in on mainline. **S**table downstream versions are also listed.
 
+**2018**
+
+- S: [Linux 4.14](https://github.com/raspberrypi/firmware/commit/445b6a86faec72eaddb8c4386b87e385e1c338ac) ([forum post](https://www.raspberrypi.org/forums/viewtopic.php?f=29&t=197689))
+
 **2017**
 
 - M: [thermal: bcm2835: add thermal driver for bcm2835 SoC](https://github.com/torvalds/linux/blob/master/drivers/thermal/broadcom/bcm2835_thermal.c) (4.12)
