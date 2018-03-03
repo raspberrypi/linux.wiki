@@ -5,7 +5,7 @@ Another status page: http://elinux.org/RPi_Upstreaming
 
 ### Mainline default configs
 
-For Raspberry Pi 1, use `bcm2835_defconfig`
+For Raspberry Pi 1 and Zero, use `bcm2835_defconfig`
 
 For Raspberry Pi 2, use `multi_v7_defconfig`
 
