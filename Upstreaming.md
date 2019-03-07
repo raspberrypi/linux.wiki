@@ -147,6 +147,12 @@ Downstream Pi1 optimization: [Improve __copy_to_user and __copy_from_user perfor
 
 This is an attempt to list **M**ainline efforts (new drivers) to support Raspberry Pi combined with **D**ownstream efforts to close in on mainline. **S**table downstream versions are also listed.
 
+**2019**
+
+- M: [Input: add official Raspberry Pi's touchscreen driver](https://github.com/torvalds/linux/blob/master/drivers/input/touchscreen/raspberrypi-ts.c) (5.0)
+
+- S: [Linux 4.19](https://github.com/raspberrypi/firmware/commit/d095b96ac33de9eb4b95539cb3261f35a3c74509) ([forum post](https://www.raspberrypi.org/forums/viewtopic.php?f=29&t=224931))
+
 **2018**
 
 - M: [hwmon: Add support for RPi voltage sensor](https://github.com/torvalds/linux/blob/master/drivers/hwmon/raspberrypi-hwmon.c) (4.18)
