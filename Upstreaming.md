@@ -149,6 +149,8 @@ This is an attempt to list **M**ainline efforts (new drivers) to support Raspber
 
 **2019**
 
+- M: [soc: bcm: bcm2835-pm: Add support for power domains under a new binding.](https://github.com/torvalds/linux/blob/master/drivers/soc/bcm/bcm2835-power.c) (5.1)
+
 - M: [Input: add official Raspberry Pi's touchscreen driver](https://github.com/torvalds/linux/blob/master/drivers/input/touchscreen/raspberrypi-ts.c) (5.0)
 
 - S: [Linux 4.19](https://github.com/raspberrypi/firmware/commit/d095b96ac33de9eb4b95539cb3261f35a3c74509) ([forum post](https://www.raspberrypi.org/forums/viewtopic.php?f=29&t=224931))
