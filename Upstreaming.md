@@ -149,6 +149,8 @@ This is an attempt to list **M**ainline efforts (new drivers) to support Raspber
 
 **2019**
 
+- D: [BCM2711 - Upstream Linux 5.4 backport](https://github.com/raspberrypi/linux/pull/3244)
+
 - M: [cpufreq: add driver for Raspberry Pi](https://github.com/torvalds/linux/blob/master/drivers/cpufreq/raspberrypi-cpufreq.c) (5.3)
 
 - M: [soc: bcm: bcm2835-pm: Add support for power domains under a new binding.](https://github.com/torvalds/linux/blob/master/drivers/soc/bcm/bcm2835-power.c) (5.1)
