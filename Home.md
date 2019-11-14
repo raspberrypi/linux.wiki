@@ -6,5 +6,10 @@ We also have github repositories for tracking issues with the Raspberry Pi [Firm
 
 If you are looking for information on how to build the Raspberry Pi Linux kernel found in this repository, please see our [Kernel Documentation](https://www.raspberrypi.org/documentation/linux/kernel/README.md)
 
+## Why a custom Kernel?
+
+There are a number of features on the Raspberry Pi that require specific drivers that have not yet been 'upstreamed' to the mainline kernel, and some of those driver may never be upstreamed. There is an ongoing effort to move as much as possible to upstream, but currently there is still work to do. See the [[Upstreaming|Upstreaming]] page for information on this effort.
+
+
 * [[Device Tree|Device Tree port]]
 test
