@@ -147,6 +147,10 @@ Downstream Pi1 optimization: [Improve __copy_to_user and __copy_from_user perfor
 
 This is an attempt to list **M**ainline efforts (new drivers) to support Raspberry Pi combined with **D**ownstream efforts to close in on mainline. **S**table downstream versions are also listed.
 
+**2020**
+
+- D: [BCM2711 - Upstream Linux 5.5 backport](https://github.com/raspberrypi/linux/pull/3385)
+
 **2019**
 
 - D: [BCM2711 - Upstream Linux 5.4 backport](https://github.com/raspberrypi/linux/pull/3244)
